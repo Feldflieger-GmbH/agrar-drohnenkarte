@@ -80,7 +80,8 @@ export async function downloadAsShapefile() {
     if (zipResult instanceof ArrayBuffer) {
         blobData = zipResult
     } else if (zipResult instanceof Uint8Array) {
-        blobData = zipResult.buffer
+        // Kopie mit eigenem ArrayBuffer (berücksichtigt auch byteOffset/Länge der View)
+        blobData = new Uint8Array(zipResult)
     } else if (Array.isArray(zipResult)) {
         // number[]: Umwandeln in Uint8Array
         blobData = new Uint8Array(zipResult).buffer
