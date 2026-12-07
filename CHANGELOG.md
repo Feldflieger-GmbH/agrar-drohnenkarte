@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.4.1] - 2026-12-07
 
+### Added
+- DWD oak processionary moth (Eichenprozessionsspinner, EPS) layer from the early-warning system „PHENTHAUproc“ (`cdc.dwd.de/geoserver/CDC-PHENO`) in the basemap section: development stages or control options, selectable date incl. 7-day forecast, opacity slider and legend
+
 ### Changed
 - Premium basemaps are now flagged with `premium: true` and gated directly by the `PREMIUM` env var (`IS_PREMIUM` in `src/config/api.ts`)
 - Dependencies updated to current versions: Vite 8, @vitejs/plugin-vue 6, vue-tsc 3, TypeScript 6, @vue/tsconfig 0.9, Tailwind CSS 4.3, OpenLayers 10.11, Turf 7.5, Vue 3.5.47, shpjs 6.2

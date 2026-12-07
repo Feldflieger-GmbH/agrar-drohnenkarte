@@ -1,7 +1,7 @@
 <template>
   <SidebarSection 
     title="Basis-Karte" 
-    help-text="Wählen Sie hier die Grundkarte aus (OpenStreetMap oder Satellit) und passen Sie die Transparenz der Kartenebenen an."
+    help-text="Wählen Sie hier die Grundkarte aus (OpenStreetMap oder Satellit), blenden Sie Zusatzebenen (DIPUL, GeoBW, Eichenprozessionsspinner) ein und passen Sie deren Transparenz an."
   >
       <div class="mb-2">
         <label class="block font-semibold mb-2">Karte wählen:
@@ -129,6 +129,56 @@
           </li>
         </ul>
       </div>
+      <div class="space-y-2">
+        <button
+            class="flex items-center w-full py-1 focus:outline-none select-none group"
+            type="button"
+            @click="epsLayerUI = !epsLayerUI"
+        >
+          <svg :class="['w-4 h-4 mr-1 transition-transform', epsLayerUI ? 'rotate-90' : '']"
+                stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M9 5l7 7-7 7" stroke-width="2"/>
+          </svg>
+          <span class="font-semibold">Eichenprozessionsspinner (DWD)</span>
+        </button>
+      </div>
+      <div v-show="epsLayerUI" class="pl-3 pr-2 space-y-2">
+        <label class="flex items-center">
+          <input v-model="epsEnabled" class="form-checkbox accent-blue-500 mr-2" type="checkbox" />
+          <span>EPS-Layer anzeigen</span>
+        </label>
+        <div class="space-y-1">
+          <label v-for="p in epsProducts" :key="p.key" class="flex items-center">
+            <input v-model="epsProductKey" :value="p.key" class="accent-blue-500 mr-2" name="eps-product" type="radio" />
+            <span>{{ p.label }}</span>
+          </label>
+        </div>
+        <label class="block">Datum:
+          <input
+              v-model="epsDate"
+              :max="epsMaxDate"
+              :min="epsMinDate"
+              class="w-full p-1 border rounded"
+              type="date"
+          />
+        </label>
+        <div>
+          <label class="block">Transparenz:</label>
+          <input
+              v-model.number="epsOpacity"
+              class="w-full"
+              max="1"
+              min="0"
+              step="0.01"
+              type="range"
+          />
+        </div>
+        <img v-if="epsEnabled" :src="epsLegendUrl" alt="Legende EPS" class="max-w-full" />
+        <p class="text-xs text-gray-500">
+          Modell „PHENTHAUproc“ des DWD, Vorhersage bis {{ epsMaxDate }}. Außerhalb der Saison (ca. Okt.–März) ist die Karte leer.
+          <a class="underline" href="https://www.dwd.de/DE/fachnutzer/landwirtschaft/dokumentationen/allgemein/eichenprozessionsspinner_doku.html" target="_blank" rel="noopener">Dokumentation</a>
+        </p>
+      </div>
   </SidebarSection>
 </template>
 
@@ -137,10 +187,12 @@ import { ref, computed } from 'vue'
 import { basemapList, baseOpacity, changeBasemap, selectedBasemap } from "../../composables/basemap.ts"
 import { dipulLayerGroups, dipulLayerUI, dipulOpacity, toggleLayer } from "../../composables/dipulLayers.ts"
 import { geoBWLayerGroups, geobwOpacity, toggleGeoBWLayer } from "../../composables/geoBWLayer.ts"
+import { epsDate, epsEnabled, epsLegendUrl, epsMaxDate, epsMinDate, epsOpacity, epsProductKey, epsProducts } from "../../composables/epsLayer.ts"
 import SidebarSection from "./SidebarSection.vue"
 import { IS_PREMIUM } from "../../config/api"
 
 const geoBWLayerUI = ref(false)
+const epsLayerUI = ref(false)
 
 // Filter basemap list based on premium access
 const availableBasemaps = computed(() => {

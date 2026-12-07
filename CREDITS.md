@@ -2,6 +2,13 @@
 
 This project uses several open-source libraries. We would like to acknowledge and thank the contributors of these projects.
 
+## Data Sources
+
+### Deutscher Wetterdienst – Eichenprozessionsspinner-Frühwarnsystem „PHENTHAUproc“
+- **Source**: https://www.dwd.de/DE/fachnutzer/landwirtschaft/appl/eichenprozessionsspinner_view/_node.html
+- **Documentation**: https://www.dwd.de/DE/fachnutzer/landwirtschaft/dokumentationen/allgemein/eichenprozessionsspinner_doku.html
+- **Attribution**: © Deutscher Wetterdienst (model developed by FVA Baden-Württemberg and BOKU Wien)
+
 ## Libraries
 
 ### OpenLayers (ol)

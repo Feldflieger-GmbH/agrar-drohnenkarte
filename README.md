@@ -13,6 +13,7 @@ GetFeatureInfo liefert Details beim Klick auf die Karte.
 
 - Anzeige von DIPUL-WMS-Layern (alle Layer kombinierbar, ein Request pro Kachel)
 - Basemap-Wechsel (OpenStreetMap/Satellit)
+- Eichenprozessionsspinner-Layer des DWD (Frühwarnsystem „PHENTHAUproc“: Entwicklungsstadien und Regulierungsmöglichkeiten, inkl. Vorhersage)
 - Responsive 3-Spalten-Layout mit Tailwind CSS
 - GetFeatureInfo (Objektinfos per Kartenklick, JSON-Ausgabe)
 - Docker-Deployment für Produktion
