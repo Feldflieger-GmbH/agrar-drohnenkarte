@@ -1,4 +1,4 @@
-rIL# Credits and Licenses
+# Credits and Licenses
 
 This project uses several open-source libraries. We would like to acknowledge and thank the contributors of these projects.
 
@@ -8,11 +8,6 @@ This project uses several open-source libraries. We would like to acknowledge an
 - **License**: BSD-2-Clause
 - **Website**: https://openlayers.org/
 - **Description**: A high-performance, feature-packed library for creating interactive maps on the web.
-
-### Turf.js (@turf/turf)
-- **License**: MIT
-- **Website**: https://turfjs.org/
-- **Description**: A JavaScript library for spatial analysis and geospatial operations.
 
 ### shpjs
 - **License**: MIT

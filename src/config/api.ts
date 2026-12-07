@@ -1,16 +1,7 @@
-// API Configuration - reads from runtime config injected by entrypoint.sh
-export const API_CONFIG = {
-  BASE_URL: (typeof window !== 'undefined' && window.config?.baseUrl) || 'DEFAULT_API_URL',
-  ENDPOINTS: {
-    MISSION_PACKAGE: '/api/v1/mission-package'
-  }
-} as const;
-
 // Declare window.config type for TypeScript
 declare global {
   interface Window {
     config?: {
-      baseUrl?: string;
       premium?: boolean | string;
       googleMaps?: {
         apiKey?: string;
@@ -37,7 +28,6 @@ export const MAPBOX_CONFIG = {
   API_KEY: (typeof window !== 'undefined' && window.config?.mapbox?.apiKey) || import.meta.env.VITE_MAPBOX_API_KEY || ''
 } as const;
 
-// Helper function to build full API URLs
-export function getApiUrl(endpoint: keyof typeof API_CONFIG.ENDPOINTS): string {
-  return `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS[endpoint]}`;
-}
+// Premium-Features (Google Maps, Mapbox) - per PREMIUM env var aktivierbar
+const premiumFlag = typeof window !== 'undefined' ? window.config?.premium : undefined;
+export const IS_PREMIUM = premiumFlag === true || premiumFlag === 'true';

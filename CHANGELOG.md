@@ -5,11 +5,14 @@ All notable changes to this project will be documented in this file.
 ## [0.4.1] - 2026-12-07
 
 ### Changed
+- Premium basemaps are now flagged with `premium: true` and gated directly by the `PREMIUM` env var (`IS_PREMIUM` in `src/config/api.ts`)
 - Dependencies updated to current versions: Vite 8, @vitejs/plugin-vue 6, vue-tsc 3, TypeScript 6, @vue/tsconfig 0.9, Tailwind CSS 4.3, OpenLayers 10.11, Turf 7.5, Vue 3.5.47, shpjs 6.2
 - Docker build image switched to `node:26-alpine` (current LTS), reproducible installs via `npm ci`, added `.dockerignore`
 - GitHub Actions updated (checkout v7, docker/* actions to latest major versions)
 
 ### Removed
+- Remaining login leftovers: `authentication.ts` composable (group checks), group-based basemap gating (`requiresGroup`), mission-package API config (`API_CONFIG`, `getApiUrl`, `BASE_URL`), stale `index.html.template` (with `CLIENT_ID`) and `openapi.yaml` of the JWT-protected backend API
+- Betriebsvolumen feature (Ground Risk Buffer / Contingency Volume): sidebar section, calculation, GRB/CV KML export and the `@turf/turf` dependency
 - Unused dependencies: `shp-write` (legacy, replaced by `@mapbox/shp-write`), `node-fetch`, `autoprefixer`, `postcss`, `@tailwindcss/cli`, `@types/tailwindcss`
 
 ### Fixed

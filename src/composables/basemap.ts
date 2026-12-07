@@ -15,7 +15,7 @@ interface basemaps {
     name: string
     label: string
     layer: () => TileLayer<OSM> | TileLayer<XYZ> | TileLayer<Google>
-    requiresGroup?: string  // Optional: group requirement for access
+    premium?: boolean  // Nur verfügbar, wenn PREMIUM aktiviert ist
 }
 
 
@@ -44,7 +44,7 @@ export const basemapList: basemaps[] = [
     {
         name: "mapbox-satellite",
         label: "Satellit (Mapbox HD)",
-        requiresGroup: "agmap.feature.maps",
+        premium: true,
         layer: () => new TileLayer({
             source: new XYZ({
                 url: `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/512/{z}/{x}/{y}@2x?access_token=${MAPBOX_CONFIG.API_KEY}`,
@@ -57,7 +57,7 @@ export const basemapList: basemaps[] = [
     {
         name: "google-roadmap",
         label: "Google Maps (Straßenkarte)",
-        requiresGroup: "agmap.feature.gmaps",
+        premium: true,
         layer: () => new TileLayer({
             source: new Google({
                 key: GOOGLE_MAPS_CONFIG.API_KEY,
@@ -72,7 +72,7 @@ export const basemapList: basemaps[] = [
     {
         name: "google-satellite",
         label: "Google Maps (Satellit)",
-        requiresGroup: "agmap.feature.gmaps",
+        premium: true,
         layer: () => new TileLayer({
             source: new Google({
                 key: GOOGLE_MAPS_CONFIG.API_KEY,
@@ -87,7 +87,7 @@ export const basemapList: basemaps[] = [
     {
         name: "google-hybrid",
         label: "Google Maps (Hybrid)",
-        requiresGroup: "agmap.feature.gmaps",
+        premium: true,
         layer: () => new TileLayer({
             source: new Google({
                 key: GOOGLE_MAPS_CONFIG.API_KEY,
@@ -103,7 +103,7 @@ export const basemapList: basemaps[] = [
     {
         name: "google-terrain",
         label: "Google Maps (Terrain)",
-        requiresGroup: "agmap.feature.gmaps",
+        premium: true,
         layer: () => new TileLayer({
             source: new Google({
                 key: GOOGLE_MAPS_CONFIG.API_KEY,

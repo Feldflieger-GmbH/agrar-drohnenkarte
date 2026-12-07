@@ -26,14 +26,10 @@ export interface LayerListItem {
     additionalLayers: {
         pointChecklayer?: VectorLayer
         edgePointLayer?: VectorLayer
-        ground_risk_buffer?: VectorLayer
-        contingency_volume?: VectorLayer
     },
     featureList: {
         feature: Feature<Geometry>
         geometry: Polygon | MultiPolygon
-        ground_risk_buffer?: Polygon | MultiPolygon
-        contingency_volume?: Polygon | MultiPolygon
         zone_overlap?: DipulFeature[]
     }[]
 }
@@ -70,12 +66,6 @@ export function removeFieldLayer(layerItemRef: LayerListItem) {
         agMap.removeLayer(layerItem.additionalLayers.edgePointLayer)
     }
 
-    if (layerItem.additionalLayers.contingency_volume) {
-        agMap.removeLayer(layerItem.additionalLayers.contingency_volume)
-    }
-    if (layerItem.additionalLayers.ground_risk_buffer) {
-        agMap.removeLayer(layerItem.additionalLayers.ground_risk_buffer)
-    }
 
 
     agMap.removeLayer(layerItem.layer)

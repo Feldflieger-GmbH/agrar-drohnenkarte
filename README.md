@@ -16,7 +16,6 @@ GetFeatureInfo liefert Details beim Klick auf die Karte.
 - Responsive 3-Spalten-Layout mit Tailwind CSS
 - GetFeatureInfo (Objektinfos per Kartenklick, JSON-Ausgabe)
 - Docker-Deployment für Produktion
-- Ground Risk Buffer (GRB) und Contingency Volume (CV) Berechnung nach LBA-Richtlinien
 
 ## Credits
 

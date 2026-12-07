@@ -22,7 +22,6 @@ const runtimeConfigScript = `
     <!-- Runtime Configuration -->
     <script>
         window.config = {
-            baseUrl: '\${BASE_URL}',
             premium: '\${PREMIUM}',
             googleMaps: {
                 apiKey: '\${GOOGLE_MAPS_API_KEY}',

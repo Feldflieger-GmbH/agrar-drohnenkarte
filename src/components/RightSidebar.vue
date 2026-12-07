@@ -4,7 +4,6 @@
     <div class="flex-1 overflow-y-auto overflow-x-visible">
       <BasemapSection />
       <UserMapsSection />
-      <GRBCV_Check />
       <DipulCheckSection />
       <OptimizationSection />
       <ExportSection />
@@ -15,7 +14,6 @@
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import GRBCV_Check from "./sidebar/GRBCV_Check.vue"
 import BasemapSection from "./sidebar/BasemapSection.vue"
 import UserMapsSection from "./sidebar/UserMapsSection.vue"
 import DipulCheckSection from "./sidebar/DipulCheckSection.vue"

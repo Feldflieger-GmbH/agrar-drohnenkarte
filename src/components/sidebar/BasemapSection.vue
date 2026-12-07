@@ -138,17 +138,17 @@ import { basemapList, baseOpacity, changeBasemap, selectedBasemap } from "../../
 import { dipulLayerGroups, dipulLayerUI, dipulOpacity, toggleLayer } from "../../composables/dipulLayers.ts"
 import { geoBWLayerGroups, geobwOpacity, toggleGeoBWLayer } from "../../composables/geoBWLayer.ts"
 import SidebarSection from "./SidebarSection.vue"
-import { isPremium } from "../../composables/authentication"
+import { IS_PREMIUM } from "../../config/api"
 
 const geoBWLayerUI = ref(false)
 
 // Filter basemap list based on premium access
 const availableBasemaps = computed(() => {
   return basemapList.filter(basemap => {
-    if (!basemap.requiresGroup) {
+    if (!basemap.premium) {
       return true
     }
-    return isPremium.value
+    return IS_PREMIUM
   })
 })
 </script>
